@@ -366,6 +366,12 @@
             <h3>The NBME phase</h3>
             <p>Eight self-assessments across November and December. You sit each one on your own over the weekend, then we spend Monday to Friday on the questions most of the class got wrong.</p>
           </div>
+          <!-- The student's own join links for the daily class, one per
+               sitting. Filled by renderNbmeJoin from their allowlist entry,
+               because every student's Zoom registration link is personal to
+               them. Empty for a student who has not been issued links yet,
+               and it says so rather than going quiet. -->
+          <div data-nbme-join></div>
           <aside class="ask">
             <p class="ask-kicker">Before Monday</p>
             <p class="ask-body">This week we went deep into the content and did not get through many questions. Before we start NBME 28, tell me which way you would rather we worked. No name and no email, about two minutes.</p>

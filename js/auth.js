@@ -43,6 +43,21 @@ const USMLE_AUTH = (() => {
     return list.length ? list : null;
   }
 
+  // The student's own join links for the NBME phase, one per sitting:
+  //   "nbmeZoom": [{ "label": "Afternoon class", "url": "https://..." }]
+  // A Zoom registration link is issued to one person, so these cannot be
+  // shared across the class the way a single meeting URL can, and they are
+  // kept apart from zoomLink, which is the taught course's one door.
+  // An entry without a url is dropped rather than rendered as a dead button.
+  function normalizeNbmeZoom(raw) {
+    if (!Array.isArray(raw)) return null;
+    const out = raw.map((x) => ({
+      label: String((x && x.label) || "Class").trim(),
+      url: String((x && x.url) || "").trim(),
+    })).filter((x) => /^https?:\/\//i.test(x.url)).slice(0, 4);
+    return out.length ? out : null;
+  }
+
   function normalizeAllowlist(json) {
     // Accept v2 ({students:[{email,tracks}]}) or legacy v1 ({emails:[]}, gives all tracks)
     if (Array.isArray(json.students)) {
@@ -88,10 +103,11 @@ const USMLE_AUTH = (() => {
         // sees only the corrections classes taught on or after that date.
         // null => the whole phase, which is what a founding member has.
         nbmeFrom: s.nbmeFrom ? String(s.nbmeFrom).trim() : null,
+        nbmeZoom: normalizeNbmeZoom(s.nbmeZoom),
       }));
     }
     if (Array.isArray(json.emails)) {
-      return json.emails.map((e) => ({ email: String(e).toLowerCase().trim(), tracks: ["step1", "step2"], accessFrom: null, accessUntil: null, onlyRecordings: null, lockedBlocks: null, recordingsPaused: false, zoomLink: null, nbme: false, nbmeFrom: null }));
+      return json.emails.map((e) => ({ email: String(e).toLowerCase().trim(), tracks: ["step1", "step2"], accessFrom: null, accessUntil: null, onlyRecordings: null, lockedBlocks: null, recordingsPaused: false, zoomLink: null, nbme: false, nbmeFrom: null, nbmeZoom: null }));
     }
     return [];
   }
@@ -142,6 +158,7 @@ const USMLE_AUTH = (() => {
       zoomLink: entry.zoomLink || null,
       nbme: entry.nbme === true,
       nbmeFrom: entry.nbmeFrom || null,
+      nbmeZoom: entry.nbmeZoom || null,
       name: claims.name || entry.email,
       picture: claims.picture || "",
       signedInAt: Date.now(),
@@ -216,6 +233,7 @@ const USMLE_AUTH = (() => {
         zoomLink: live.zoomLink || null,
         nbme: live.nbme === true,
         nbmeFrom: live.nbmeFrom || null,
+        nbmeZoom: live.nbmeZoom || null,
       });
       if (JSON.stringify(next) !== JSON.stringify(s)) localStorage.setItem(SESSION_KEY, JSON.stringify(next));
     } catch (e) {}

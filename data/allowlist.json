@@ -89,7 +89,17 @@
       "zoomLink": "https://us06web.zoom.us/w/81397383545?tk=1ZQt7b9qVfWnYLlGLmOtYrGbMXG_c26A6ZLLbp8XOAI.DQkAAAAS86mBeRY0Yzh6OUxWUlNsZS01YlNYb2tfRERBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
       "shareFrom": "2026-12-01",
       "nbme": true,
-      "nbmeFrom": "2026-12-01"
+      "nbmeFrom": "2026-12-01",
+      "nbmeZoom": [
+        {
+          "label": "Session 1, 10.00 pm Kampala (1.00 pm US Central)",
+          "url": "https://us06web.zoom.us/w/86140439677?tk=vY2zZAzo-B8Wve6aIa1bFYbVWFKFi91x9QtJfhNniPI.DQkAAAAUDl7MfRZnci1JbFRuN1FhMmNTVS0zd1JaUUdBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "label": "Session 2, 5.00 am Kampala (8.00 pm US Central)",
+          "url": "https://us06web.zoom.us/w/82031678209?tk=97DORDAPpI5rXtHAzViEyiCNT5ehxi4q3O8WiUUPaJc.DQkAAAATGXgTARZQTlY4MDBwYlFLR1VmazB4bG9RTDF3AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        }
+      ]
     },
     {
       "email": "danielemabrave@gmail.com",
@@ -280,7 +290,17 @@
       ],
       "accessFrom": "2026-10-01",
       "zoomLink": "https://us06web.zoom.us/w/83656266992?tk=GgVhecHQFwZcV7BZfD8pJrVwj8CqK3iPJKddDQanEHY.DQkAAAATek1U8BZHMF8tbG5kWVI0R2VCRHBNTGliZEpnAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-      "nbme": true
+      "nbme": true,
+      "nbmeZoom": [
+        {
+          "label": "Session 1, 10.00 pm Kampala (1.00 pm US Central)",
+          "url": "https://us06web.zoom.us/w/86140439677?tk=VWpv-F2PL3xU1_UBC7CsfoqchKCd1wrT9cBrxMKZ0rE.DQkAAAAUDl7MfRZ5M0VaTUZvbVRaZWRSeUlVYUx0TGJRAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "label": "Session 2, 5.00 am Kampala (8.00 pm US Central)",
+          "url": "https://us06web.zoom.us/w/82031678209?tk=1u_5CNuMs5xwQ5SkPCz_B0THpbe-EDoP3wA5AluZT8k.DQkAAAATGXgTARZfUUs2N2lqNlRCU0ExTkwzQmREbFRBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        }
+      ]
     },
     {
       "email": "mariamnambuya@gmail.com",
@@ -333,7 +353,17 @@
       ],
       "accessFrom": "2026-06-01",
       "zoomLink": "https://us06web.zoom.us/w/81397383545?tk=irFRQ-zOlfLhzdYKbF7mlzalxNAXrhzQXgWKD-6K0Lc.DQkAAAAS86mBeRZFSXhiRkt4RVJEQ3B1QUpyZ2hZUG5RAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-      "nbme": true
+      "nbme": true,
+      "nbmeZoom": [
+        {
+          "label": "Session 1, 10.00 pm Kampala (1.00 pm US Central)",
+          "url": "https://us06web.zoom.us/w/86140439677?tk=EYPLTkWofTeaj2ILgHEDuWQ_eKgp1zX_jobdPN4cwcM.DQkAAAAUDl7MfRZnN1MxM1NVV1JtcUpfcjg3TDM1U1dBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "label": "Session 2, 5.00 am Kampala (8.00 pm US Central)",
+          "url": "https://us06web.zoom.us/w/82031678209?tk=vV_NzJXs0iW04azZ9M8iZk19LbfEE8dk3woffL2LZWY.DQkAAAATGXgTARY5WUgyX2pUR1R2cXRJRlFvNjNoT2NRAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        }
+      ]
     },
     {
       "email": "nakirandashiba@gmail.com",
@@ -363,7 +393,17 @@
         "step1"
       ],
       "zoomLink": "https://us06web.zoom.us/w/81397383545?tk=403_JNENNsq4bBoDIjSU68ddy94tDR6hgWJfEnb8IRY.DQkAAAAS86mBeRZ6R1ZWUUlSbFF6ZVE0ZnRVTlN4aDRBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-      "nbme": true
+      "nbme": true,
+      "nbmeZoom": [
+        {
+          "label": "Session 1, 10.00 pm Kampala (1.00 pm US Central)",
+          "url": "https://us06web.zoom.us/w/86140439677?tk=jlpIcS-kip8SS4JZoWWX19BZTWLVq-zUWrmG-sTW9aM.DQkAAAAUDl7MfRZ2b0lOVk80dFFPS1pSbkFMa3hGOGFnAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "label": "Session 2, 5.00 am Kampala (8.00 pm US Central)",
+          "url": "https://us06web.zoom.us/w/82031678209?tk=KyBxfPR4g_g8soXcKMMURn0e_0lDlHRbwwFdiQrO1pc.DQkAAAATGXgTARZ5cnRyLTAtclFrYTdhdTNqV2k0cFBBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        }
+      ]
     },
     {
       "email": "nkangikenneth@gmail.com",

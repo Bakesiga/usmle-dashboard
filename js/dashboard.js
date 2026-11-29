@@ -499,6 +499,26 @@
     } catch (e) {}
     return fromSession;
   }
+  // The student's own join links for the NBME phase, or null. Read live
+  // first like every other per-student field, so a link issued this morning
+  // reaches them on their next page load without signing out and back in.
+  function studentNbmeZoom() {
+    let email = null, fromSession = null;
+    try {
+      const sess = JSON.parse(localStorage.getItem('usmle.session.v2') || 'null');
+      if (sess) { email = sess.email; fromSession = sess.nbmeZoom || null; }
+    } catch (e) {}
+    if (!email) return null;
+    try {
+      const cache = JSON.parse(sessionStorage.getItem('usmle.allowlist.v2') || '[]');
+      const live = cache.find(s => s.email === email);
+      // Only let the live entry win when it actually carries links. A cache
+      // written by an older auth.js has no nbmeZoom field at all, and reading
+      // that absence as "no links" would blank out links we already hold.
+      if (live && live.nbmeZoom) return live.nbmeZoom;
+    } catch (e) {}
+    return fromSession;
+  }
   // The student's own Zoom join link, or null. Read live-first like the other
   // per-student fields, so issuing a link does not require them to sign out.
   function studentZoomLink() {
@@ -1808,7 +1828,7 @@
     // Re-render on entry so a tab left open overnight rolls onto the new day.
     if (key === 'about')      { renderPlan(); paintTiles(); }
     if (key === 'progress')   renderProgress();
-    if (key === 'nbme')       renderNBME();
+    if (key === 'nbme')       { renderNbmeJoin(); renderNBME(); }
     if (key === 'results')    renderMyResults();
     if (key === 'nbmeclasses') renderNbmeClasses();
   }
@@ -1891,6 +1911,37 @@
   // apart from the Graham Steell recordings because they are a different
   // course taught against a different thing, and mixing them would bury
   // sixteen systems under eight weeks of corrections.
+  // The join links at the top of the Carey Coombs panel. Each student's
+  // Zoom registration link is personal to them, so these come off their own
+  // allowlist entry and never from a shared constant.
+  function renderNbmeJoin() {
+    var root = document.querySelector('[data-nbme-join]');
+    if (!root) return;
+    var links = studentNbmeZoom();
+    var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+      'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
+      '<line x1="5" y1="12" x2="19" y2="12"/>' +
+      '<polyline points="12 5 19 12 12 19"/></svg>';
+    if (!links || !links.length) {
+      // Say so rather than render nothing. A panel that is simply missing
+      // the join buttons reads as a broken page, and the first student it
+      // happens to will report it as a fault instead of asking for a link.
+      root.innerHTML = '<p class="nbme-note">Your join links for the daily ' +
+        'class are not on your account yet. Message Allan and they go on ' +
+        'the same day.</p>';
+      return;
+    }
+    var html = '<p class="nbme-note">Your own links for the daily class. ' +
+      'They are issued to you by name, so please do not forward them.</p>' +
+      '<div class="nbme-ctas">';
+    links.forEach(function (l, i) {
+      html += '<a class="nbme-cta' + (i ? ' is-quiet' : '') + '" href="' +
+        esc(l.url) + '" target="_blank" rel="noopener"><span>' +
+        esc(l.label) + '</span>' + ARROW + '</a>';
+    });
+    root.innerHTML = html + '</div>';
+  }
+
   function renderNbmeClasses() {
     var root = document.querySelector('[data-nbme-classes-root]');
     if (!root) return;
