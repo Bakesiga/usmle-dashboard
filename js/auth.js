@@ -80,10 +80,18 @@ const USMLE_AUTH = (() => {
         // paid for, and the same flag drives who the corrections recordings
         // are shared with. Tutors are let in by data.js, not by this.
         nbme: s.nbme === true,
+        // Optional start date for the NBME phase, independent of accessFrom.
+        // accessFrom cannot do this job: it locks every teaching block that
+        // started before it, so putting it on a student who already owns the
+        // whole Graham Steell archive would take that archive away. A student
+        // who joins the corrections phase late carries nbmeFrom instead, and
+        // sees only the corrections classes taught on or after that date.
+        // null => the whole phase, which is what a founding member has.
+        nbmeFrom: s.nbmeFrom ? String(s.nbmeFrom).trim() : null,
       }));
     }
     if (Array.isArray(json.emails)) {
-      return json.emails.map((e) => ({ email: String(e).toLowerCase().trim(), tracks: ["step1", "step2"], accessFrom: null, accessUntil: null, onlyRecordings: null, lockedBlocks: null, recordingsPaused: false, zoomLink: null, nbme: false }));
+      return json.emails.map((e) => ({ email: String(e).toLowerCase().trim(), tracks: ["step1", "step2"], accessFrom: null, accessUntil: null, onlyRecordings: null, lockedBlocks: null, recordingsPaused: false, zoomLink: null, nbme: false, nbmeFrom: null }));
     }
     return [];
   }
@@ -133,6 +141,7 @@ const USMLE_AUTH = (() => {
       recordingsPaused: entry.recordingsPaused === true,
       zoomLink: entry.zoomLink || null,
       nbme: entry.nbme === true,
+      nbmeFrom: entry.nbmeFrom || null,
       name: claims.name || entry.email,
       picture: claims.picture || "",
       signedInAt: Date.now(),
@@ -206,6 +215,7 @@ const USMLE_AUTH = (() => {
         recordingsPaused: live.recordingsPaused === true,
         zoomLink: live.zoomLink || null,
         nbme: live.nbme === true,
+        nbmeFrom: live.nbmeFrom || null,
       });
       if (JSON.stringify(next) !== JSON.stringify(s)) localStorage.setItem(SESSION_KEY, JSON.stringify(next));
     } catch (e) {}

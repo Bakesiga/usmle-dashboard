@@ -483,6 +483,22 @@
     } catch (e) {}
     return fromSession;
   }
+  // Mirror of studentNbme for a student who joined the corrections phase
+  // partway through. Returns a YYYY-MM-DD, or null for the whole phase.
+  function studentNbmeFrom() {
+    let email = null, fromSession = null;
+    try {
+      const sess = JSON.parse(localStorage.getItem('usmle.session.v2') || 'null');
+      if (sess) { email = sess.email; fromSession = sess.nbmeFrom || null; }
+    } catch (e) {}
+    if (!email) return null;
+    try {
+      const cache = JSON.parse(sessionStorage.getItem('usmle.allowlist.v2') || '[]');
+      const live = cache.find(s => s.email === email);
+      if (live) return live.nbmeFrom || null;
+    } catch (e) {}
+    return fromSession;
+  }
   // The student's own Zoom join link, or null. Read live-first like the other
   // per-student fields, so issuing a link does not require them to sign out.
   function studentZoomLink() {
@@ -1894,6 +1910,14 @@
       '</a>';
     }
 
+    // A student who joined the phase partway through sees the corrections
+    // classes from their own start date onward. The orientation is deliberately
+    // exempt: it carries no date because it is not a corrections class, it is
+    // how the phase works, and somebody joining in month two needs it as much
+    // as anybody who was here on day one.
+    var since = studentNbmeFrom();
+    function mine(r) { return !since || !r.date || r.date >= since; }
+
     var html = '';
     // The phase's own class first. It is not a corrections week, so it
     // is not in the loop below and it does not wait for a date.
@@ -1909,7 +1933,10 @@
     }
 
     forms.forEach(function (f) {
-      var rows = all[f.id] || [];
+      var rows = (all[f.id] || []).filter(mine);
+      // A week that ran its course before this student joined the phase is not
+      // a gap in their list, so it is left out rather than shown empty.
+      if (since && f.week[1] < since && !rows.length) return;
       // A week that has not started is not a missing recording, so it stays
       // off the list until there is something to say about it.
       if (!rows.length && parseYMD(f.week[0]) > today) return;
