@@ -1157,6 +1157,29 @@ window.NBME = {
     ]
   },
 
+  // When each form started being marked by machine. A submission older
+  // than its form's date here was marked by the student against the
+  // NBME's own answer page, so "wrong" is only what they chose to tick
+  // and "correct" is 200 minus that. Those are not scores and must not
+  // be averaged with a marked one, and one with nothing ticked at all
+  // is simply an unmarked paper.
+  //
+  // nbme27 is the day the mark-only page was retired, not the day its
+  // key was loaded: until then every submission came off a form where
+  // students typed their own misses and the key was never consulted.
+  // nbme28 is the hour its key was committed. nbme29 is this commit.
+  //
+  // This is what keeps the five NBME 29 papers sent as 200 out of 200
+  // between 29 November and 1 December, and the two NBME 28 ones from
+  // before 9 November, from reading as perfect scores now that their
+  // forms have keys. Nothing is deleted from the sheet; it is only
+  // reported for what it is.
+  keyFrom: {
+    nbme27: "2026-11-03T13:14:00Z",
+    nbme28: "2026-11-09T14:43:00Z",
+    nbme29: "2026-12-01T15:57:00Z"
+  },
+
   // ---- Answer keys -----------------------------------------------
   // 200 letters per form, in order, so key[formId][0] is question 1.
   // Only needed to mark a sitting automatically. With a key, nbme-sit.html
@@ -1213,6 +1236,39 @@ window.NBME = {
       "C", "C", "A", "B", "A", "D", "C", "A", "B", "B",
       "E", "D", "C", "A", "E", "C", "E", "A", "F", "C",
       "D", "D", "E", "B", "A", "B", "D", "B", "D", "B"
+    ],
+    // NBME 29, read off the answers version with Apple's Vision OCR on
+    // 1 December 2026. The file is a scan with no text in it, so every
+    // page was rendered and read, then each letter was checked against
+    // the "Incorrect Answers" line printed beside it on the same page:
+    // the correct letter must not appear there, and the two together
+    // must cover A upwards with no gap. All 199 passed that check.
+    //
+    // Block 4 question 35 is "?" because its page is not in the file at
+    // all: the PDF runs 199 pages for 200 questions, and section 4 skips
+    // from item 34 to item 36. The marking screen hands a "?" back to
+    // the student to check against their own answer page.
+    nbme29: [
+      "B", "C", "D", "E", "B", "C", "F", "A", "B", "E",
+      "E", "H", "D", "E", "B", "B", "E", "E", "A", "E",
+      "F", "F", "E", "F", "F", "B", "E", "D", "E", "B",
+      "D", "C", "C", "D", "A", "E", "B", "B", "F", "A",
+      "E", "B", "E", "D", "D", "A", "A", "E", "E", "D",
+      "G", "E", "A", "A", "A", "D", "A", "A", "D", "C",
+      "F", "C", "E", "C", "D", "A", "C", "C", "A", "G",
+      "J", "C", "A", "D", "D", "B", "C", "B", "A", "A",
+      "E", "A", "B", "D", "E", "A", "B", "B", "D", "F",
+      "D", "A", "E", "D", "B", "A", "G", "A", "B", "C",
+      "C", "C", "A", "A", "E", "B", "A", "A", "C", "C",
+      "C", "C", "D", "C", "G", "D", "D", "H", "A", "B",
+      "E", "A", "A", "C", "B", "E", "F", "A", "E", "B",
+      "D", "A", "E", "B", "B", "D", "D", "D", "A", "A",
+      "C", "D", "A", "D", "C", "D", "B", "D", "D", "C",
+      "C", "D", "C", "D", "D", "A", "D", "C", "E", "C",
+      "B", "E", "A", "C", "D", "B", "A", "C", "D", "C",
+      "H", "C", "F", "E", "C", "C", "D", "C", "C", "B",
+      "D", "B", "A", "C", "?", "E", "F", "E", "A", "D",
+      "C", "B", "E", "B", "B", "A", "B", "B", "C", "B"
     ]
   },
 

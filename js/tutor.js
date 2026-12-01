@@ -145,6 +145,18 @@
     return Array.isArray(k) && k.length === 200;
   }
 
+  // A key loaded today cannot remark a paper sent last week: the answers
+  // were never kept. So a submission older than its form's keyFrom was
+  // marked by the student, whatever the form carries now.
+  function selfMarked(formId, at) {
+    if (!keyed(formId)) return true;
+    var from = (N.keyFrom || {})[formId];
+    if (!from || !at) return false;
+    var t = (at instanceof Date ? at : new Date(at)).getTime();
+    var f = new Date(from).getTime();
+    return !isNaN(t) && !isNaN(f) && t < f;
+  }
+
   /* ---------------- the form picker ---------------- */
   function renderForms() {
     var now = new Date();
@@ -174,7 +186,9 @@
     sent.sort(function (a, b) { return a.pct - b.pct; });
 
     var isKeyed = keyed(f.id);
-    var st = isKeyed ? C.stats(sent.map(function (r) { return r.pct; })) : null;
+    var marked = sent.filter(function (r) { return !selfMarked(f.id, r.at); });
+    var selfs  = sent.filter(function (r) { return selfMarked(f.id, r.at); });
+    var st = marked.length ? C.stats(marked.map(function (r) { return r.pct; })) : null;
     var figs = '<div class="tv-figs">' +
       '<span class="tv-fig"><b>' + sent.length + '<small>/' + rows.length + '</small></b>' +
         '<span>Sent this form</span></span>' +
@@ -183,14 +197,18 @@
             '<span class="tv-fig"><b>' + st.mean + '%</b><span>Mean</span></span>'
           : '') +
       '</div>' +
-      (isKeyed ? '' :
+      (!selfs.length ? '' :
         '<p class="tv-note" style="border-left:3px solid var(--accent);padding-left:12px">' +
-        '<b>No answer key is loaded for NBME ' + f.n + ', so nothing here has been marked ' +
-        'by the computer.</b> Every figure below is the student\'s own: they ticked their ' +
-        'misses against the NBME answer page, and &ldquo;correct&rdquo; is 200 minus the ' +
-        'ticks. A student who ticked nothing therefore reads as 200 out of 200. There is no ' +
-        'cohort median or range for this form, and these numbers do not belong in the same ' +
-        'sentence as a marked one. Load the key and every paper remarks itself.</p>');
+        '<b>' + selfs.length + ' of these ' + sent.length + ' ' +
+        (selfs.length === 1 ? 'was' : 'were') + ' marked by the student, not by the page.</b> ' +
+        (isKeyed
+          ? 'NBME ' + f.n + ' has an answer key now, but these came in before it was loaded, ' +
+            'and a key cannot reach back: their answers were never kept. '
+          : 'There is no answer key for NBME ' + f.n + ' yet. ') +
+        'For those rows &ldquo;correct&rdquo; is 200 minus whatever they chose to tick, so a ' +
+        'student who ticked nothing reads as 200 out of 200. They are named below, they are ' +
+        'out of the figures above, and they are out of the trend. The only way to a real ' +
+        'number for them is to sit the form again.</p>');
 
     var head = '<h2><i>01</i> Who has sent NBME ' + f.n + '</h2>' +
       '<p class="tv-note">Everyone on the roster is listed. The shaded rows have sent nothing for this ' +
@@ -212,7 +230,7 @@
           '<td class="tv-when">' + esc(when(r.at)) + '</td>' +
           '<td class="num">' + r.wrong + '</td>' +
           '<td class="num">' +
-            (isKeyed
+            (!selfMarked(f.id, r.at)
               ? '<span class="tv-pc">' + r.pct + '%</span>' +
                 (r.score ? '<br><span class="tv-when">' + r.score + '</span>' : '')
               : '<span class="tv-pc"' + (r.wrong === 0 ? ' style="text-decoration:line-through"' : '') +
@@ -234,7 +252,7 @@
     var out = '<tr><td class="tv-detail" colspan="4">';
     out += '<h4>' + esc(who(row)) + ' on NBME ' + f.n + ': ' +
            (row.total - row.wrong) + ' of ' + row.total +
-           (keyed(f.id) ? ' correct' : ' by their own marking') + '</h4>';
+           (selfMarked(f.id, row.at) ? ' by their own marking' : ' correct') + '</h4>';
 
     ['system', 'discipline'].forEach(function (axis) {
       var rep = NBMEPanel.topicReport(f.id, { wrong: rec.wrong }, axis);
@@ -266,10 +284,9 @@
     if (!NBMEPanel.topicReport(f.id, { wrong: rec.wrong }, 'system')) {
       out += '<p class="tv-note" style="margin:12px 0 0">No question map is typed up for NBME ' + f.n +
              ' yet, so there is no topic breakdown for this form.' +
-             (keyed(f.id)
-               ? ' The raw score above is sound.'
-               : ' Nor is there an answer key, so the figure above is the student\'s own marking ' +
-                 'and not a score.') + '</p>';
+             (selfMarked(f.id, row.at)
+               ? ' The figure above is the student\'s own marking and not a score.'
+               : ' The raw score above is sound.') + '</p>';
     }
     return out + '</td></tr>';
   }
@@ -393,10 +410,13 @@
     // out of the row and out of the move between forms. Showing it would
     // have NBME 29 read as a jump from 50 to 100 for the students who
     // ticked nothing, which is the opposite of what this table is for.
+    // Only a machine-marked paper has a comparable percentage. Showing a
+    // self-mark here would have NBME 29 read as a jump from 50 to 100 for
+    // the students who ticked nothing, which is the opposite of what this
+    // table is for.
     function pctOf(e, fid) {
-      if (!keyed(fid)) return null;
       var r = (DATA.results[e] || {})[fid];
-      if (!r) return null;
+      if (!r || selfMarked(fid, r.at)) return null;
       var total = r.total || 200;
       return Math.round((total - r.wrong.length) * 100 / total);
     }
@@ -413,13 +433,14 @@
 
     var unkeyed = forms.filter(function (f) { return !keyed(f.id); })
                        .map(function (f) { return String(f.n); });
+    // Blank cells also appear for papers the student marked themselves,
+    // which is why the note below says "or" rather than naming forms only.
     var note = '<p class="tv-note">Percent correct, one row per student. The last column is the move from ' +
       'their form before, so a run of red is a conversation and not a number.' +
-      (unkeyed.length
-        ? ' NBME ' + unkeyed.join(' and ') + ' ' + (unkeyed.length > 1 ? 'have' : 'has') +
-          ' no answer key loaded, so ' + (unkeyed.length > 1 ? 'those columns are' : 'that column is') +
-          ' blank: a paper the student marked themselves cannot be compared with one the computer marked.'
-        : '') + '</p>';
+      ' A cell is blank where the page did not mark the paper itself, either because that ' +
+      'form has no key yet' + (unkeyed.length ? ' (NBME ' + unkeyed.join(', ') + ')' : '') +
+      ' or because the student sent it before the key was loaded. A paper the student marked ' +
+      'themselves cannot be compared with one the computer marked.</p>';
 
     var table = '<div class="tv-scroll"><table class="tv-m"><thead><tr><th>Student</th>' +
       forms.map(function (f) { return '<th>' + f.n + '</th>'; }).join('') +

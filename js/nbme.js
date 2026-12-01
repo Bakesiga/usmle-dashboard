@@ -191,11 +191,26 @@
   // submission with nothing ticked is not a clean 200, it is a paper nobody
   // has marked yet. Counting it as 200 out of 200 is what had students
   // reporting they had scored 100%.
-  function nbmeUnmarked(formId, r) {
-    if (!r || !Array.isArray(r.wrong) || r.wrong.length) return false;
+  // Whether this submission was marked by the student rather than the
+  // computer. True when the form has no key, and also when the paper was
+  // sent before that form's key existed, because the key cannot reach
+  // back and remark a paper whose answers were never kept.
+  function nbmeSelfMarked(formId, r) {
     var N = window.NBME || {};
     var k = (N.key || {})[formId];
-    return !(Array.isArray(k) && k.length === 200);
+    if (!(Array.isArray(k) && k.length === 200)) return true;
+    var from = (N.keyFrom || {})[formId];
+    if (!from || !r || !r.at) return false;
+    var t = new Date(r.at).getTime(), f = new Date(from).getTime();
+    return !isNaN(t) && !isNaN(f) && t < f;
+  }
+
+  // A paper that was sat but never marked: self-marked with nothing
+  // ticked. Counting it as 200 out of 200 is what had students reporting
+  // they had scored 100%.
+  function nbmeUnmarked(formId, r) {
+    if (!r || !Array.isArray(r.wrong) || r.wrong.length) return false;
+    return nbmeSelfMarked(formId, r);
   }
 
   function nbmeSatForms(forms, res) {
@@ -419,16 +434,15 @@
 
     // --- The eight forms ------------------------------------------
     var selfMarked = forms.filter(function (f) {
-      var k = (N.key || {})[f.id];
-      return res[f.id] && !(Array.isArray(k) && k.length === 200);
+      return res[f.id] && nbmeSelfMarked(f.id, res[f.id]);
     }).map(function (f) { return String(f.n); });
     html += '<h2 class="sec-h">All eight forms</h2>' +
       (selfMarked.length
         ? '<p class="nbme-note">NBME ' + selfMarked.join(' and ') + ' ' +
-          (selfMarked.length > 1 ? 'have' : 'has') + ' no answer key loaded yet, so what you see ' +
-          'there is your own marking rather than a score, and it is not on the chart above. ' +
-          'If it says not marked yet, open the NBME answer page, tap every question you got ' +
-          'wrong on the sitting page, and send it again.</p>'
+          (selfMarked.length > 1 ? 'were' : 'was') + ' marked by you rather than by the page, ' +
+          'so what you see there is your own marking and not a score, and it is not on the ' +
+          'chart above. If it says not marked yet, sit it again on the sitting page: the ' +
+          'answer key is loaded now, so it will mark itself the moment you finish.</p>'
         : '') +
       '<div class="fin-list nbme-list">';
     forms.forEach(function (f) {
