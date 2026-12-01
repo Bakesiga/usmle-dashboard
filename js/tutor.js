@@ -133,6 +133,18 @@
         'Until then this page shows the roster with everyone blank.</p></div>';
   }
 
+  // Whether the computer marked this form, which is to say whether data.js
+  // carries its 200 letters. Without a key the student ticks their own misses
+  // against the NBME's answer page, so "wrong" is only what they chose to
+  // tick and "correct" is 200 minus that. Those are not a score, and mixing
+  // them with a machine-marked one corrupts everything downstream: on 29 and
+  // 30 November and 1 December five students sent NBME 29 as 200 out of 200
+  // having ticked nothing at all, and the cohort median moved with them.
+  function keyed(formId) {
+    var k = (N.key || {})[formId];
+    return Array.isArray(k) && k.length === 200;
+  }
+
   /* ---------------- the form picker ---------------- */
   function renderForms() {
     var now = new Date();
@@ -161,7 +173,8 @@
     missing.sort(function (a, b) { return who(a).localeCompare(who(b)); });
     sent.sort(function (a, b) { return a.pct - b.pct; });
 
-    var st = C.stats(sent.map(function (r) { return r.pct; }));
+    var isKeyed = keyed(f.id);
+    var st = isKeyed ? C.stats(sent.map(function (r) { return r.pct; })) : null;
     var figs = '<div class="tv-figs">' +
       '<span class="tv-fig"><b>' + sent.length + '<small>/' + rows.length + '</small></b>' +
         '<span>Sent this form</span></span>' +
@@ -169,7 +182,15 @@
             '<span class="tv-fig"><b>' + st.lo + '&ndash;' + st.hi + '%</b><span>Range</span></span>' +
             '<span class="tv-fig"><b>' + st.mean + '%</b><span>Mean</span></span>'
           : '') +
-      '</div>';
+      '</div>' +
+      (isKeyed ? '' :
+        '<p class="tv-note" style="border-left:3px solid var(--accent);padding-left:12px">' +
+        '<b>No answer key is loaded for NBME ' + f.n + ', so nothing here has been marked ' +
+        'by the computer.</b> Every figure below is the student\'s own: they ticked their ' +
+        'misses against the NBME answer page, and &ldquo;correct&rdquo; is 200 minus the ' +
+        'ticks. A student who ticked nothing therefore reads as 200 out of 200. There is no ' +
+        'cohort median or range for this form, and these numbers do not belong in the same ' +
+        'sentence as a marked one. Load the key and every paper remarks itself.</p>');
 
     var head = '<h2><i>01</i> Who has sent NBME ' + f.n + '</h2>' +
       '<p class="tv-note">Everyone on the roster is listed. The shaded rows have sent nothing for this ' +
@@ -190,8 +211,14 @@
           '<span class="tv-mail">' + esc(r.email) + '</span></td>' +
           '<td class="tv-when">' + esc(when(r.at)) + '</td>' +
           '<td class="num">' + r.wrong + '</td>' +
-          '<td class="num"><span class="tv-pc">' + r.pct + '%</span>' +
-            (r.score ? '<br><span class="tv-when">' + r.score + '</span>' : '') + '</td></tr>' +
+          '<td class="num">' +
+            (isKeyed
+              ? '<span class="tv-pc">' + r.pct + '%</span>' +
+                (r.score ? '<br><span class="tv-when">' + r.score + '</span>' : '')
+              : '<span class="tv-pc"' + (r.wrong === 0 ? ' style="text-decoration:line-through"' : '') +
+                '>' + r.pct + '%</span><br><span class="tv-when">' +
+                (r.wrong === 0 ? 'ticked nothing, not a score' : 'self-marked') + '</span>') +
+          '</td></tr>' +
           (state.open === r.email ? studentDetail(f, r) : '');
       }).join('') +
       '</tbody></table>';
@@ -206,7 +233,8 @@
     if (!rec) return '';
     var out = '<tr><td class="tv-detail" colspan="4">';
     out += '<h4>' + esc(who(row)) + ' on NBME ' + f.n + ': ' +
-           (row.total - row.wrong) + ' of ' + row.total + ' correct</h4>';
+           (row.total - row.wrong) + ' of ' + row.total +
+           (keyed(f.id) ? ' correct' : ' by their own marking') + '</h4>';
 
     ['system', 'discipline'].forEach(function (axis) {
       var rep = NBMEPanel.topicReport(f.id, { wrong: rec.wrong }, axis);
@@ -237,7 +265,11 @@
     }
     if (!NBMEPanel.topicReport(f.id, { wrong: rec.wrong }, 'system')) {
       out += '<p class="tv-note" style="margin:12px 0 0">No question map is typed up for NBME ' + f.n +
-             ' yet, so there is no topic breakdown for this form. The raw score above is sound.</p>';
+             ' yet, so there is no topic breakdown for this form.' +
+             (keyed(f.id)
+               ? ' The raw score above is sound.'
+               : ' Nor is there an answer key, so the figure above is the student\'s own marking ' +
+                 'and not a score.') + '</p>';
     }
     return out + '</td></tr>';
   }
@@ -357,7 +389,12 @@
       return;
     }
 
+    // A form with no answer key has no comparable percentage, so it stays
+    // out of the row and out of the move between forms. Showing it would
+    // have NBME 29 read as a jump from 50 to 100 for the students who
+    // ticked nothing, which is the opposite of what this table is for.
     function pctOf(e, fid) {
+      if (!keyed(fid)) return null;
       var r = (DATA.results[e] || {})[fid];
       if (!r) return null;
       var total = r.total || 200;
@@ -374,8 +411,15 @@
       return { email: e, name: nm, vals: vals, last: done[done.length - 1], delta: delta, n: done.length };
     }).sort(function (a, b) { return b.n - a.n || a.last - b.last; });
 
+    var unkeyed = forms.filter(function (f) { return !keyed(f.id); })
+                       .map(function (f) { return String(f.n); });
     var note = '<p class="tv-note">Percent correct, one row per student. The last column is the move from ' +
-      'their form before, so a run of red is a conversation and not a number.</p>';
+      'their form before, so a run of red is a conversation and not a number.' +
+      (unkeyed.length
+        ? ' NBME ' + unkeyed.join(' and ') + ' ' + (unkeyed.length > 1 ? 'have' : 'has') +
+          ' no answer key loaded, so ' + (unkeyed.length > 1 ? 'those columns are' : 'that column is') +
+          ' blank: a paper the student marked themselves cannot be compared with one the computer marked.'
+        : '') + '</p>';
 
     var table = '<div class="tv-scroll"><table class="tv-m"><thead><tr><th>Student</th>' +
       forms.map(function (f) { return '<th>' + f.n + '</th>'; }).join('') +

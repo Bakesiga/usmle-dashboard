@@ -186,6 +186,18 @@
   var sysPick = null, sysCtx = null;
 
   // Every form the student has actually sat, oldest first.
+  // A paper that was sat but never marked. Without an answer key in data.js
+  // the student ticks their own misses against the NBME answer page, so a
+  // submission with nothing ticked is not a clean 200, it is a paper nobody
+  // has marked yet. Counting it as 200 out of 200 is what had students
+  // reporting they had scored 100%.
+  function nbmeUnmarked(formId, r) {
+    if (!r || !Array.isArray(r.wrong) || r.wrong.length) return false;
+    var N = window.NBME || {};
+    var k = (N.key || {})[formId];
+    return !(Array.isArray(k) && k.length === 200);
+  }
+
   function nbmeSatForms(forms, res) {
     return forms.filter(function (f) {
       return !!nbmeTopicReport(f.id, res[f.id], 'system');
@@ -310,6 +322,9 @@
     forms.forEach(function (f, i) {
       var r = res[f.id];
       if (!r) return;
+      // Nothing to plot for a paper that has not been marked. It would
+      // plot at 100% and read as the best form they have ever sat.
+      if (nbmeUnmarked(f.id, r)) return;
       var v = null;
       if (anyScore) {
         if (typeof r.score === 'number') v = r.score;
@@ -403,7 +418,19 @@
     html += '<div class="nbme-sysslot">' + nbmeSystemsBlock(res, forms, sysPick) + '</div>';
 
     // --- The eight forms ------------------------------------------
-    html += '<h2 class="sec-h">All eight forms</h2><div class="fin-list nbme-list">';
+    var selfMarked = forms.filter(function (f) {
+      var k = (N.key || {})[f.id];
+      return res[f.id] && !(Array.isArray(k) && k.length === 200);
+    }).map(function (f) { return String(f.n); });
+    html += '<h2 class="sec-h">All eight forms</h2>' +
+      (selfMarked.length
+        ? '<p class="nbme-note">NBME ' + selfMarked.join(' and ') + ' ' +
+          (selfMarked.length > 1 ? 'have' : 'has') + ' no answer key loaded yet, so what you see ' +
+          'there is your own marking rather than a score, and it is not on the chart above. ' +
+          'If it says not marked yet, open the NBME answer page, tap every question you got ' +
+          'wrong on the sitting page, and send it again.</p>'
+        : '') +
+      '<div class="fin-list nbme-list">';
     forms.forEach(function (f) {
       var st = nbmeFormStatus(f, now, res);
       var r = res[f.id];
@@ -415,6 +442,8 @@
                  ' &middot; corrections ' + nbmeDayLabel(f.week[0]) + ' to ' + nbmeDayLabel(f.week[1]);
       var mark = hasScore
         ? '<span class="nbme-score">' + r.score + '</span>'
+        : nbmeUnmarked(f.id, r)
+        ? '<span class="nbme-state is-correcting">Not marked yet</span>'
         : pctq !== null
         ? '<span class="nbme-score">' + pctq + '%</span>'
         : '<span class="nbme-state is-' + st + '">' +

@@ -468,11 +468,6 @@
     <div id="markGrid"></div>
     <div class="st-bar">
       <span class="st-where"><b id="markTally">0</b> wrong &middot; <span id="markPct">&mdash;</span></span>
-      <!-- Shown only when the student is marking their own paper and has not
-           touched a single question. A clean 200 is possible, so it stays
-           reachable, but it has to be claimed on purpose rather than arrived
-           at by opening this screen and pressing send. -->
-      <button class="st-btn is-quiet" id="markClean" hidden>I have been through all 200</button>
       <button class="st-btn" id="send">Send my result</button>
     </div>
   </section>
@@ -1343,17 +1338,6 @@
   // student ticks their own misses against the NBME's answer page,
   // which is what they do today, only now they can see what they put.
   var wrong = new Set();
-  // How many questions the student has ticked or unticked by hand, and
-  // whether they have claimed on purpose that they have been through the
-  // whole paper.
-  //
-  // Without an answer key this screen opens with nothing marked wrong,
-  // which is the same state as a paper that has been marked and found
-  // perfect. It printed "200 of 200 correct, 100%" on arrival, and on 29
-  // and 30 November two students read that as their score and sent it. A
-  // score now needs a hand on it: a tick, or an explicit claim.
-  var handMarked = 0;
-  var declaredClean = false;
 
   function key() {
     var k = (N.key || {})[S.form];
@@ -1365,8 +1349,6 @@
     var K = key();
     var unkeyed = [];
     wrong.clear();
-    handMarked = 0;
-    declaredClean = false;
     for (var i = 0; i < TOTAL; i++) {
       // A blank is never right, with or without a key. Pre-marking it
       // stops a timed-out block from being sent as a clean 200.
@@ -1414,7 +1396,6 @@
                         '<span class="x">wrong</span>';
           r.setAttribute('aria-pressed', String(wrong.has(n)));
           r.addEventListener('click', function () {
-            handMarked++;
             if (wrong.has(n)) wrong.delete(n); else wrong.add(n);
             r.className = 'st-mrow' + (wrong.has(n) ? ' is-wrong' : '');
             r.setAttribute('aria-pressed', String(wrong.has(n)));
@@ -1440,47 +1421,34 @@
 
   function tally() {
     var w = wrong.size, right = TOTAL - w;
-    // Marking their own paper with nothing touched yet. There is no score
-    // to print, so none is printed. The blanks are ticked already, so even
-    // a non-zero count in this state is not a result.
-    var blind = !key() && !handMarked && !declaredClean;
-    $('markClean').hidden = !blind;
+    // Marking their own paper with nothing ticked at all. On every paper the
+    // computer has marked, nobody in this cohort has come in above 71%, so a
+    // self-declared clean 200 is not a result, it is an unmarked paper. No
+    // score is printed for one and the send button refuses it.
+    var blind = !key() && !wrong.size;
     $('markTally').textContent = w;
     $('markPct').textContent = blind
       ? 'not marked yet'
       : right + ' of ' + TOTAL + ' correct, ' + pctText(right);
   }
 
-  // The one route to a score the page did not work out for itself. Shown
-  // only while nothing is ticked, which is exactly the state that was being
-  // mistaken for a marked paper.
-  $('markClean').addEventListener('click', function () {
-    var right = TOTAL - wrong.size;
-    if (!confirm('You have been through all 200 against the NBME answer page ' +
-                 'and nothing further is wrong? That sends ' + right + ' out of ' +
-                 TOTAL + ' to Allan.')) return;
-    declaredClean = true;
-    tally();
-  });
-
   // ---- Send -------------------------------------------------------
   $('send').addEventListener('click', function () {
     var s = session();
     var email = (s && s.email) || '';
     var list = Array.from(wrong).sort(function (a, b) { return a - b; });
-    // An unmarked paper is not a result, so it does not go. The old code
-    // asked once, in a dialog, and only when the count was exactly zero: a
-    // student who timed out of a block had their blanks ticked for them and
-    // sailed past it with 197 out of 200.
-    if (!key() && !handMarked && !declaredClean) {
+    // An unmarked paper is not a result, so it does not go, and there is no
+    // dialog to click through. Yesterday's version offered a button to claim
+    // a clean 200 instead, and in the 24 hours it was live three students on
+    // NBME 29 sent 200 out of 200 through it. A paper that has been marked
+    // against the answer page has ticks on it, because nobody gets all 200.
+    if (!key() && !wrong.size) {
       alert('Your paper is not marked yet, so there is nothing to send. Open ' +
-            'the NBME answer page, tap every question you got wrong, then send. ' +
-            'If you really did get all 200 right, tap "I have been through all ' +
-            '200" first.');
+            'the NBME answer page and tap every question you got wrong, then ' +
+            'send. If you genuinely got all 200 right, message Allan and he ' +
+            'will record it himself.');
       return;
     }
-    if (!wrong.size && !declaredClean &&
-        !confirm('Nothing is marked wrong. Send a clean 200 out of 200?')) return;
 
     var payload = {
       form: S.form, email: email, name: (s && s.name) || '',
