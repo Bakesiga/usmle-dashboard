@@ -2073,7 +2073,26 @@
     // registered. Same live-allowlist-then-session lookup as the access gates,
     // so a link added today works on their next load without a re-login.
     const personalZoom = studentZoomLink();
+    // In the NBME phase a student has two classes a day, on two different
+    // meetings, and the sidebar has one button. It was still pointing at the
+    // Graham Steell teaching link while the countdown beside it named the
+    // 5.00 am NBME class, so anyone who clicked it landed in the wrong room.
+    // Guessing which session they are in would send the other half astray,
+    // so when a student is carrying NBME links the button stops guessing and
+    // opens Carey Coombs, where both are listed with their times. Everyone
+    // else keeps the straight-to-Zoom button they have had since June.
+    const nbmeLinks = studentNbmeZoom();
     document.querySelectorAll('[data-link="zoom"]').forEach(a => {
+      if (nbmeLinks && nbmeLinks.length) {
+        a.href = '#';
+        a.removeAttribute('target');
+        a.setAttribute('data-personal', '');
+        const t = Array.prototype.find.call(a.childNodes, n =>
+          n.nodeType === 3 && n.textContent.trim());
+        if (t) t.textContent = 'Your class links';
+        a.addEventListener('click', e => { e.preventDefault(); setPhase('nbme'); });
+        return;
+      }
       a.href = personalZoom || L.zoom;
       if (personalZoom) a.setAttribute('data-personal', '');
     });
