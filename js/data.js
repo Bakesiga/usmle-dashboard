@@ -972,6 +972,13 @@ window.NBME = {
         url: "https://us06web.zoom.us/rec/share/3usics4AQfvjU7st20GK1xw-UhCGvmtciJZVibuSCURqaIRVmgibhV8okA05P_AA.4ra6XgGKZ8MAymjd?startTime=1795659012000" },
       { title: "NBME 28 corrections, day 9: the open class, questions from the class", date: "2026-11-27",
         url: "https://us06web.zoom.us/rec/share/FB_HcV8MgV_NtXVxrzcos_XzYfEuWaQ2SxBAAKOumsLgGVcec-1gS3WBo6zAU34X.0jIKb7tqK86tRfK4" }
+    ],
+    // December is its own subscription, so these recordings are shared on
+    // Zoom only with the students whose December payment is on record. The
+    // row shows for everyone on the phase; the link opens for those six.
+    nbme29: [
+      { title: "NBME 29 corrections, day 1", date: "2026-12-02",
+        url: "https://us06web.zoom.us/rec/share/jGVC7hHsW8lOsmTQkjn2B3gZ1ojph2hk14xzS4BND-Q6fxjj5ALvfRQ8YnuMudqD.-5PVycTJajH4D7MI" }
     ]
   },
 
