@@ -502,6 +502,27 @@
   // The student's own join links for the NBME phase, or null. Read live
   // first like every other per-student field, so a link issued this morning
   // reaches them on their next page load without signing out and back in.
+  // Whether this submission was marked by the student rather than by the
+  // page: the form has no answer key, or the paper was sent before that
+  // form's key was loaded, which a key cannot reach back and undo because
+  // the answers were never kept. Mirrors the same pair in js/tutor.js.
+  function nbmeSelfMarked(formId, r) {
+    var N = window.NBME || {};
+    var k = (N.key || {})[formId];
+    if (!(Array.isArray(k) && k.length === 200)) return true;
+    var from = (N.keyFrom || {})[formId];
+    if (!from || !r || !r.at) return false;
+    var t = new Date(r.at).getTime(), f = new Date(from).getTime();
+    return !isNaN(t) && !isNaN(f) && t < f;
+  }
+
+  // Sat but never marked: self-marked with nothing ticked. Reporting that
+  // as 200 out of 200 is what had students saying they had scored 100%.
+  function nbmeUnmarked(formId, r) {
+    if (!r || !Array.isArray(r.wrong) || r.wrong.length) return false;
+    return nbmeSelfMarked(formId, r);
+  }
+
   function studentNbmeZoom() {
     let email = null, fromSession = null;
     try {
@@ -1519,7 +1540,18 @@
       '</div>';
 
     // --- The eight forms ------------------------------------------
-    html += '<h2 class="sec-h">All eight forms</h2><div class="fin-list nbme-list">';
+    var selfMarked = forms.filter(function (f) {
+      return res[f.id] && nbmeSelfMarked(f.id, res[f.id]);
+    }).map(function (f) { return String(f.n); });
+    html += '<h2 class="sec-h">All eight forms</h2>' +
+      (selfMarked.length
+        ? '<p class="nbme-note">NBME ' + selfMarked.join(' and ') + ' ' +
+          (selfMarked.length > 1 ? 'were' : 'was') + ' marked by you rather than by the page, ' +
+          'so what you see there is your own marking and not a score, and it is not on the ' +
+          'chart above. If it says not marked yet, sit it again on the sitting page: the ' +
+          'answer key is loaded now, so it will mark itself the moment you finish.</p>'
+        : '') +
+      '<div class="fin-list nbme-list">';
     forms.forEach(function (f) {
       var st = nbmeFormStatus(f, now, res);
       var r = res[f.id];
@@ -1531,6 +1563,8 @@
                  ' &middot; corrections ' + nbmeDayLabel(f.week[0]) + ' to ' + nbmeDayLabel(f.week[1]);
       var mark = hasScore
         ? '<span class="nbme-score">' + r.score + '</span>'
+        : nbmeUnmarked(f.id, r)
+        ? '<span class="nbme-state is-correcting">Not marked yet</span>'
         : pctq !== null
         ? '<span class="nbme-score">' + pctq + '%</span>'
         : '<span class="nbme-state is-' + st + '">' +
@@ -1579,6 +1613,9 @@
     forms.forEach(function (f, i) {
       var r = res[f.id];
       if (!r) return;
+      // Nothing to plot for a paper nobody has marked. It would plot at
+      // 100% and read as the best form they have ever sat.
+      if (nbmeUnmarked(f.id, r)) return;
       var v = null;
       if (anyScore) {
         if (typeof r.score === 'number') v = r.score;
