@@ -13,6 +13,10 @@ in the allowlist itself rather than in someone's notes:
   accessFrom: "YYYY-MM-DD"  entitlement starts on that date; recordings from
                            before it are not shared, matching the dashboard gate
   accessUntil: "YYYY-MM-DD" entitlement ends on that date, inclusive
+  paidThrough: "YYYY-MM-DD" paid up to and including that date. From DEC_FROM
+                           this, not nbme, is the gate: December is a fresh
+                           subscription and a December recording goes only to
+                           students who have paid for December
   shareFrom: "YYYY-MM-DD"  overrides accessFrom for this list only. Use it
                            when the dashboard entitlement and the live
                            recording entitlement start on different dates, as
@@ -41,6 +45,14 @@ HOST = "allanbakesiga@gmail.com"
 # tracker is the same roster in spreadsheet form.
 NBME_FROM = "2026-11-01"
 
+# December is a new month and a new subscription, so November's roster does
+# not carry over. Standing rule, set by Allan on 2 Dec 2026: "only those who
+# have paid got December". From this date the gate is paidThrough, which
+# mirrors the Amount Paid column of the December tab of the payment tracker.
+# A student keeps nbme: true for the November history and still drops off
+# tonight's list until their December payment is recorded.
+DEC_FROM = "2026-12-01"
+
 
 def build(date):
     doc = json.load(open(os.path.join(HERE, "data", "allowlist.json")))
@@ -58,6 +70,10 @@ def build(date):
             skip.append((e, "%s %s, not yet entitled" % (field, r.get("shareFrom") or r["accessFrom"])))
         elif r.get("accessUntil") and r["accessUntil"] < date:
             skip.append((e, "accessUntil %s" % r["accessUntil"]))
+        elif date >= DEC_FROM and not (r.get("paidThrough") and r["paidThrough"] >= date):
+            skip.append((e, "no December payment on record"
+                         if not r.get("paidThrough")
+                         else "paidThrough %s" % r["paidThrough"]))
         elif date >= NBME_FROM and not r.get("nbme"):
             skip.append((e, "no November payment, NBME phase"))
         else:

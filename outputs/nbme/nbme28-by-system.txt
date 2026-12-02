@@ -1,0 +1,184 @@
+NBME 28 corrections: one system a day, every system held to the same bar
+
+Built from 10 papers on 16 November 2026.
+Every question that 6 or more of the 10 got wrong is taught, in every one of the
+eight systems. Spare room goes to the heaviest systems, and nothing missed by
+fewer than 4 of 10 is taught at all. Within a day, worst missed first.
+Multisystem closes the fortnight: it is the biggest block on the form and the one
+that leans on everything taught before it.
+
+============================================================================
+Day 1  Mon 16 Nov   Cardiovascular
+  12 questions, missed by 4 to 10 of 10
+
+  Block 1, Q39    10/10   Pharmacology
+  Block 4, Q44     9/10   Physiology
+  Block 2, Q45     8/10   Anatomy and Embryology
+  Block 4, Q33     8/10   Pathology
+  Block 2, Q20     7/10   Physiology
+  Block 2, Q46     7/10   Microbiology
+  Block 3, Q3      7/10   Physiology
+  Block 3, Q15     7/10   Physiology
+  Block 1, Q27     6/10   Pathology
+  Block 1, Q49     6/10   Pathology
+  Block 2, Q15     5/10   Pathology
+  Block 1, Q12     4/10   Pathology
+
+============================================================================
+Day 2  Tue 17 Nov   Respiratory and Renal/Urinary, part 1 of 2
+  11 questions, missed by 7 to 9 of 10
+
+  Block 3, Q6      9/10   Pathology
+  Block 3, Q18     9/10   Genetics
+  Block 3, Q29     9/10   Physiology
+  Block 1, Q19     8/10   Pathology
+  Block 1, Q29     8/10   Physiology
+  Block 1, Q48     8/10   Physiology
+  Block 2, Q39     8/10   Pathology
+  Block 4, Q41     8/10   Pharmacology
+  Block 2, Q5      7/10   Pathology
+  Block 4, Q5      7/10   Physiology
+  Block 4, Q19     7/10   Pharmacology
+
+============================================================================
+Day 3  Wed 18 Nov   Respiratory and Renal/Urinary, part 2 of 2
+  11 questions, missed by 4 to 7 of 10
+
+  Block 4, Q31     7/10   Pathology
+  Block 4, Q46     6/10   Pharmacology
+  Block 1, Q1      5/10   Pathology
+  Block 1, Q20     5/10   Anatomy and Embryology
+  Block 4, Q2      5/10   Physiology
+  Block 4, Q10     5/10   Pathology
+  Block 4, Q21     5/10   Pharmacology
+  Block 4, Q43     5/10   Physiology
+  Block 1, Q11     4/10   Physiology
+  Block 2, Q10     4/10   Physiology
+  Block 2, Q30     4/10   Microbiology
+
+============================================================================
+Day 4  Thu 19 Nov   Blood and Lymphoreticular/Immune
+  12 questions, missed by 5 to 10 of 10
+
+  Block 2, Q38    10/10   Genetics
+  Block 1, Q44     8/10   Biochemistry and Nutrition
+  Block 3, Q11     8/10   Immunology
+  Block 1, Q25     7/10   Pathology
+  Block 3, Q35     7/10   Genetics
+  Block 4, Q16     7/10   Immunology
+  Block 1, Q38     6/10   Immunology
+  Block 2, Q11     6/10   Immunology
+  Block 3, Q26     6/10   Immunology
+  Block 3, Q46     6/10   Immunology
+  Block 3, Q47     6/10   Immunology
+  Block 3, Q12     5/10   Microbiology
+
+============================================================================
+Day 5  Fri 20 Nov   Reproductive and Endocrine
+  12 questions, missed by 5 to 8 of 10
+
+  Block 2, Q36     8/10   Anatomy and Embryology
+  Block 1, Q5      7/10   Physiology
+  Block 1, Q14     7/10   Physiology
+  Block 1, Q35     7/10   Pharmacology
+  Block 2, Q2      7/10   Pharmacology
+  Block 2, Q47     7/10   Pathology
+  Block 3, Q41     7/10   Biostatistics and Behavioral science
+  Block 1, Q32     6/10   Physiology
+  Block 3, Q49     6/10   Microbiology
+  Block 1, Q30     5/10   Physiology
+  Block 1, Q37     5/10   Pathology
+  Block 2, Q8      5/10   Pathology
+
+============================================================================
+Day 6  Mon 23 Nov   Behavioral Health and Nervous/Special Senses, part 1 of 2
+  10 questions, missed by 6 to 9 of 10
+
+  Block 4, Q9      9/10   Biochemistry and Nutrition
+  Block 4, Q39     9/10   Anatomy and Embryology
+  Block 2, Q4      8/10   Physiology
+  Block 1, Q47     7/10   Biostatistics and Behavioral science
+  Block 2, Q24     7/10   Biostatistics and Behavioral science
+  Block 2, Q50     7/10   Anatomy and Embryology
+  Block 3, Q7      7/10   Pharmacology
+  Block 2, Q22     6/10   Genetics
+  Block 3, Q30     6/10   Biochemistry and Nutrition
+  Block 3, Q31     6/10   Anatomy and Embryology
+
+============================================================================
+Day 7  Tue 24 Nov   Behavioral Health and Nervous/Special Senses, part 2 of 2
+  9 questions, missed by 4 to 6 of 10
+
+  Block 4, Q18     6/10   Biostatistics and Behavioral science
+  Block 4, Q37     6/10   Pathology
+  Block 4, Q49     6/10   Anatomy and Embryology
+  Block 1, Q8      5/10   Genetics
+  Block 3, Q32     5/10   Anatomy and Embryology
+  Block 2, Q6      4/10   Anatomy and Embryology
+  Block 2, Q29     4/10   Anatomy and Embryology
+  Block 4, Q45     4/10   Physiology
+  Block 4, Q50     4/10   Biostatistics and Behavioral science
+
+============================================================================
+Day 8  Wed 25 Nov   Musculoskeletal, Skin and Subcutaneous + Gastrointestinal
+  12 questions, missed by 6 to 8 of 10
+
+  Block 3, Q19     8/10   Pathology   [Musculoskeletal]
+  Block 4, Q29     7/10   Biochemistry and Nutrition   [Musculoskeletal]
+  Block 1, Q3      6/10   Anatomy and Embryology   [Musculoskeletal]
+  Block 1, Q16     6/10   Anatomy and Embryology   [Musculoskeletal]
+  Block 2, Q48     6/10   Biochemistry and Nutrition   [Musculoskeletal]
+  Block 2, Q35     8/10   Pathology   [Gastrointestinal]
+  Block 1, Q17     7/10   Pathology   [Gastrointestinal]
+  Block 1, Q41     7/10   Pathology   [Gastrointestinal]
+  Block 4, Q48     7/10   Pharmacology   [Gastrointestinal]
+  Block 1, Q43     6/10   Anatomy and Embryology   [Gastrointestinal]
+  Block 2, Q27     6/10   Pathology   [Gastrointestinal]
+  Block 3, Q34     6/10   Physiology   [Gastrointestinal]
+
+============================================================================
+Day 9  Thu 26 Nov   Multisystem Processes and Disorders, part 1 of 2
+  12 questions, missed by 6 to 9 of 10
+
+  Block 4, Q35     9/10   Biostatistics and Behavioral science
+  Block 1, Q21     8/10   Biostatistics and Behavioral science
+  Block 1, Q33     8/10   Histology and Cell biology
+  Block 3, Q16     8/10   Biostatistics and Behavioral science
+  Block 4, Q15     8/10   Microbiology
+  Block 4, Q40     8/10   Microbiology
+  Block 1, Q22     7/10   Histology and Cell biology
+  Block 1, Q40     7/10   Genetics
+  Block 2, Q12     7/10   Pharmacology
+  Block 3, Q4      7/10   Biochemistry and Nutrition
+  Block 4, Q38     7/10   Pathology
+  Block 1, Q10     6/10   Biostatistics and Behavioral science
+
+============================================================================
+Day 10  Fri 27 Nov   Multisystem Processes and Disorders, part 2 of 2
+  12 questions, missed by 5 to 6 of 10
+
+  Block 1, Q34     6/10   Physiology
+  Block 2, Q19     6/10   Genetics
+  Block 2, Q23     6/10   Biostatistics and Behavioral science
+  Block 3, Q23     6/10   Microbiology
+  Block 3, Q37     6/10   Biostatistics and Behavioral science
+  Block 4, Q47     6/10   Pharmacology
+  Block 1, Q4      5/10   Pharmacology
+  Block 1, Q6      5/10   Biochemistry and Nutrition
+  Block 1, Q50     5/10   Biostatistics and Behavioral science
+  Block 2, Q25     5/10   Biostatistics and Behavioral science
+  Block 2, Q37     5/10   Biostatistics and Behavioral science
+  Block 3, Q50     5/10   Biostatistics and Behavioral science
+
+============================================================================
+113 questions over 10 days, every system represented.
+
+system                                        taught  down to   left out at 6+
+  Multisystem Processes and Disorders            24       5/10           0
+  Respiratory and Renal/Urinary                  22       4/10           0
+  Behavioral Health and Nervous/Special Senses   19       4/10           0
+  Reproductive and Endocrine                     12       5/10           0
+  Cardiovascular                                 12       4/10           0
+  Blood and Lymphoreticular/Immune               12       5/10           0
+  Gastrointestinal                                7       6/10           0
+  Musculoskeletal, Skin and Subcutaneous          5       6/10           0

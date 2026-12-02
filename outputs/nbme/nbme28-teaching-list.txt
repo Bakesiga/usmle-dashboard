@@ -1,0 +1,146 @@
+NBME 28: the 120 questions for the two corrections weeks
+Rebuilt from 10 papers on 16 November 2026, worst missed first. Twelve a class, ten classes.
+
+
+-- Day 1 of 10 --
+  Block 1, Q39     missed by 10/10   Cardiovascular / Pharmacology
+  Block 2, Q38     missed by 10/10   Blood and Lymphoreticular/Immune / Genetics
+  Block 3, Q6      missed by  9/10   Respiratory and Renal/Urinary / Pathology
+  Block 3, Q18     missed by  9/10   Respiratory and Renal/Urinary / Genetics
+  Block 3, Q29     missed by  9/10   Respiratory and Renal/Urinary / Physiology
+  Block 4, Q9      missed by  9/10   Behavioral Health and Nervous/Special Senses / Biochemistry and Nutrition
+  Block 4, Q35     missed by  9/10   Multisystem Processes and Disorders / Biostatistics and Behavioral science
+  Block 4, Q39     missed by  9/10   Behavioral Health and Nervous/Special Senses / Anatomy and Embryology
+  Block 4, Q44     missed by  9/10   Cardiovascular / Physiology
+  Block 1, Q19     missed by  8/10   Respiratory and Renal/Urinary / Pathology
+  Block 1, Q21     missed by  8/10   Multisystem Processes and Disorders / Biostatistics and Behavioral science
+  Block 1, Q29     missed by  8/10   Respiratory and Renal/Urinary / Physiology
+
+-- Day 2 of 10 --
+  Block 1, Q33     missed by  8/10   Multisystem Processes and Disorders / Histology and Cell biology
+  Block 1, Q44     missed by  8/10   Blood and Lymphoreticular/Immune / Biochemistry and Nutrition
+  Block 1, Q48     missed by  8/10   Respiratory and Renal/Urinary / Physiology
+  Block 2, Q4      missed by  8/10   Behavioral Health and Nervous/Special Senses / Physiology
+  Block 2, Q35     missed by  8/10   Gastrointestinal / Pathology
+  Block 2, Q36     missed by  8/10   Reproductive and Endocrine / Anatomy and Embryology
+  Block 2, Q39     missed by  8/10   Respiratory and Renal/Urinary / Pathology
+  Block 2, Q45     missed by  8/10   Cardiovascular / Anatomy and Embryology
+  Block 3, Q11     missed by  8/10   Blood and Lymphoreticular/Immune / Immunology
+  Block 3, Q16     missed by  8/10   Multisystem Processes and Disorders / Biostatistics and Behavioral science
+  Block 3, Q19     missed by  8/10   Musculoskeletal, Skin and Subcutaneous / Pathology
+  Block 4, Q15     missed by  8/10   Multisystem Processes and Disorders / Microbiology
+
+-- Day 3 of 10 --
+  Block 4, Q33     missed by  8/10   Cardiovascular / Pathology
+  Block 4, Q40     missed by  8/10   Multisystem Processes and Disorders / Microbiology
+  Block 4, Q41     missed by  8/10   Respiratory and Renal/Urinary / Pharmacology
+  Block 1, Q5      missed by  7/10   Reproductive and Endocrine / Physiology
+  Block 1, Q14     missed by  7/10   Reproductive and Endocrine / Physiology
+  Block 1, Q17     missed by  7/10   Gastrointestinal / Pathology
+  Block 1, Q22     missed by  7/10   Multisystem Processes and Disorders / Histology and Cell biology
+  Block 1, Q25     missed by  7/10   Blood and Lymphoreticular/Immune / Pathology
+  Block 1, Q35     missed by  7/10   Reproductive and Endocrine / Pharmacology
+  Block 1, Q40     missed by  7/10   Multisystem Processes and Disorders / Genetics
+  Block 1, Q41     missed by  7/10   Gastrointestinal / Pathology
+  Block 1, Q47     missed by  7/10   Behavioral Health and Nervous/Special Senses / Biostatistics and Behavioral science
+
+-- Day 4 of 10 --
+  Block 2, Q2      missed by  7/10   Reproductive and Endocrine / Pharmacology
+  Block 2, Q5      missed by  7/10   Respiratory and Renal/Urinary / Pathology
+  Block 2, Q12     missed by  7/10   Multisystem Processes and Disorders / Pharmacology
+  Block 2, Q20     missed by  7/10   Cardiovascular / Physiology
+  Block 2, Q24     missed by  7/10   Behavioral Health and Nervous/Special Senses / Biostatistics and Behavioral science
+  Block 2, Q46     missed by  7/10   Cardiovascular / Microbiology
+  Block 2, Q47     missed by  7/10   Reproductive and Endocrine / Pathology
+  Block 2, Q50     missed by  7/10   Behavioral Health and Nervous/Special Senses / Anatomy and Embryology
+  Block 3, Q3      missed by  7/10   Cardiovascular / Physiology
+  Block 3, Q4      missed by  7/10   Multisystem Processes and Disorders / Biochemistry and Nutrition
+  Block 3, Q7      missed by  7/10   Behavioral Health and Nervous/Special Senses / Pharmacology
+  Block 3, Q15     missed by  7/10   Cardiovascular / Physiology
+
+-- Day 5 of 10 --
+  Block 3, Q35     missed by  7/10   Blood and Lymphoreticular/Immune / Genetics
+  Block 3, Q41     missed by  7/10   Reproductive and Endocrine / Biostatistics and Behavioral science
+  Block 4, Q5      missed by  7/10   Respiratory and Renal/Urinary / Physiology
+  Block 4, Q16     missed by  7/10   Blood and Lymphoreticular/Immune / Immunology
+  Block 4, Q19     missed by  7/10   Respiratory and Renal/Urinary / Pharmacology
+  Block 4, Q29     missed by  7/10   Musculoskeletal, Skin and Subcutaneous / Biochemistry and Nutrition
+  Block 4, Q31     missed by  7/10   Respiratory and Renal/Urinary / Pathology
+  Block 4, Q38     missed by  7/10   Multisystem Processes and Disorders / Pathology
+  Block 4, Q48     missed by  7/10   Gastrointestinal / Pharmacology
+  Block 1, Q3      missed by  6/10   Musculoskeletal, Skin and Subcutaneous / Anatomy and Embryology
+  Block 1, Q10     missed by  6/10   Multisystem Processes and Disorders / Biostatistics and Behavioral science
+  Block 1, Q16     missed by  6/10   Musculoskeletal, Skin and Subcutaneous / Anatomy and Embryology
+
+-- Day 6 of 10 --
+  Block 1, Q27     missed by  6/10   Cardiovascular / Pathology
+  Block 1, Q32     missed by  6/10   Reproductive and Endocrine / Physiology
+  Block 1, Q34     missed by  6/10   Multisystem Processes and Disorders / Physiology
+  Block 1, Q38     missed by  6/10   Blood and Lymphoreticular/Immune / Immunology
+  Block 1, Q43     missed by  6/10   Gastrointestinal / Anatomy and Embryology
+  Block 1, Q49     missed by  6/10   Cardiovascular / Pathology
+  Block 2, Q11     missed by  6/10   Blood and Lymphoreticular/Immune / Immunology
+  Block 2, Q19     missed by  6/10   Multisystem Processes and Disorders / Genetics
+  Block 2, Q22     missed by  6/10   Behavioral Health and Nervous/Special Senses / Genetics
+  Block 2, Q23     missed by  6/10   Multisystem Processes and Disorders / Biostatistics and Behavioral science
+  Block 2, Q27     missed by  6/10   Gastrointestinal / Pathology
+  Block 2, Q48     missed by  6/10   Musculoskeletal, Skin and Subcutaneous / Biochemistry and Nutrition
+
+-- Day 7 of 10 --
+  Block 3, Q23     missed by  6/10   Multisystem Processes and Disorders / Microbiology
+  Block 3, Q26     missed by  6/10   Blood and Lymphoreticular/Immune / Immunology
+  Block 3, Q30     missed by  6/10   Behavioral Health and Nervous/Special Senses / Biochemistry and Nutrition
+  Block 3, Q31     missed by  6/10   Behavioral Health and Nervous/Special Senses / Anatomy and Embryology
+  Block 3, Q34     missed by  6/10   Gastrointestinal / Physiology
+  Block 3, Q37     missed by  6/10   Multisystem Processes and Disorders / Biostatistics and Behavioral science
+  Block 3, Q46     missed by  6/10   Blood and Lymphoreticular/Immune / Immunology
+  Block 3, Q47     missed by  6/10   Blood and Lymphoreticular/Immune / Immunology
+  Block 3, Q49     missed by  6/10   Reproductive and Endocrine / Microbiology
+  Block 4, Q18     missed by  6/10   Behavioral Health and Nervous/Special Senses / Biostatistics and Behavioral science
+  Block 4, Q37     missed by  6/10   Behavioral Health and Nervous/Special Senses / Pathology
+  Block 4, Q46     missed by  6/10   Respiratory and Renal/Urinary / Pharmacology
+
+-- Day 8 of 10 --
+  Block 4, Q47     missed by  6/10   Multisystem Processes and Disorders / Pharmacology
+  Block 4, Q49     missed by  6/10   Behavioral Health and Nervous/Special Senses / Anatomy and Embryology
+  Block 1, Q1      missed by  5/10   Respiratory and Renal/Urinary / Pathology
+  Block 1, Q4      missed by  5/10   Multisystem Processes and Disorders / Pharmacology
+  Block 1, Q6      missed by  5/10   Multisystem Processes and Disorders / Biochemistry and Nutrition
+  Block 1, Q8      missed by  5/10   Behavioral Health and Nervous/Special Senses / Genetics
+  Block 1, Q20     missed by  5/10   Respiratory and Renal/Urinary / Anatomy and Embryology
+  Block 1, Q30     missed by  5/10   Reproductive and Endocrine / Physiology
+  Block 1, Q37     missed by  5/10   Reproductive and Endocrine / Pathology
+  Block 1, Q50     missed by  5/10   Multisystem Processes and Disorders / Biostatistics and Behavioral science
+  Block 2, Q8      missed by  5/10   Reproductive and Endocrine / Pathology
+  Block 2, Q15     missed by  5/10   Cardiovascular / Pathology
+
+-- Day 9 of 10 --
+  Block 2, Q21     missed by  5/10   Musculoskeletal, Skin and Subcutaneous / Biochemistry and Nutrition
+  Block 2, Q25     missed by  5/10   Multisystem Processes and Disorders / Biostatistics and Behavioral science
+  Block 2, Q26     missed by  5/10   Reproductive and Endocrine / Genetics
+  Block 2, Q34     missed by  5/10   Reproductive and Endocrine / Anatomy and Embryology
+  Block 2, Q37     missed by  5/10   Multisystem Processes and Disorders / Biostatistics and Behavioral science
+  Block 2, Q44     missed by  5/10   Musculoskeletal, Skin and Subcutaneous / Pathology
+  Block 3, Q2      missed by  5/10   Gastrointestinal / Pharmacology
+  Block 3, Q12     missed by  5/10   Blood and Lymphoreticular/Immune / Microbiology
+  Block 3, Q32     missed by  5/10   Behavioral Health and Nervous/Special Senses / Anatomy and Embryology
+  Block 3, Q39     missed by  5/10   Blood and Lymphoreticular/Immune / Immunology
+  Block 3, Q42     missed by  5/10   Musculoskeletal, Skin and Subcutaneous / Pathology
+  Block 3, Q50     missed by  5/10   Multisystem Processes and Disorders / Biostatistics and Behavioral science
+
+-- Day 10 of 10 --
+  Block 4, Q2      missed by  5/10   Respiratory and Renal/Urinary / Physiology
+  Block 4, Q10     missed by  5/10   Respiratory and Renal/Urinary / Pathology
+  Block 4, Q14     missed by  5/10   Multisystem Processes and Disorders / Pharmacology
+  Block 4, Q21     missed by  5/10   Respiratory and Renal/Urinary / Pharmacology
+  Block 4, Q25     missed by  5/10   Blood and Lymphoreticular/Immune / Immunology
+  Block 4, Q34     missed by  5/10   Blood and Lymphoreticular/Immune / Pathology
+  Block 4, Q43     missed by  5/10   Respiratory and Renal/Urinary / Physiology
+  Block 1, Q7      missed by  4/10   Multisystem Processes and Disorders / Pharmacology
+  Block 1, Q9      missed by  4/10   Musculoskeletal, Skin and Subcutaneous / Pathology
+  Block 1, Q11     missed by  4/10   Respiratory and Renal/Urinary / Physiology
+  Block 1, Q12     missed by  4/10   Cardiovascular / Pathology
+  Block 1, Q24     missed by  4/10   Blood and Lymphoreticular/Immune / Immunology
+
+Cut-off: everything missed by at least 4 of 10.
+The 80 left out were missed by fewer than 4.
