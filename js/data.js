@@ -977,9 +977,9 @@ window.NBME = {
     // Zoom only with the students whose December payment is on record. The
     // row shows for everyone on the phase; the link opens for those six.
     nbme29: [
-      { title: "NBME 29 corrections, day 1 (session 1, 10.00 pm Kampala)", date: "2026-12-02",
+      { title: "NBME 29 corrections (session 1, 10.00 pm Kampala)", date: "2026-12-02",
         url: "https://us06web.zoom.us/rec/share/jGVC7hHsW8lOsmTQkjn2B3gZ1ojph2hk14xzS4BND-Q6fxjj5ALvfRQ8YnuMudqD.-5PVycTJajH4D7MI" },
-      { title: "NBME 29 corrections, day 1 (session 2, 5.00 am Kampala)", date: "2026-12-02",
+      { title: "NBME 29 corrections (session 2, 5.00 am Kampala)", date: "2026-12-02",
         url: "https://us06web.zoom.us/rec/share/t5nb_c8Zsl9ZYZKmpP3t-ZgrL0ZEyzylbszZYqOcibgPopYXPPOUTBICXPZkqFsm.3934FRtFeWgOAQyE" }
     ]
   },
