@@ -983,7 +983,9 @@ window.NBME = {
       { title: "NBME 29 corrections (session 2, 5.00 am Kampala)", date: "2026-12-02",
         url: "https://us06web.zoom.us/rec/share/t5nb_c8Zsl9ZYZKmpP3t-ZgrL0ZEyzylbszZYqOcibgPopYXPPOUTBICXPZkqFsm.3934FRtFeWgOAQyE" },
       { title: "NBME 29 corrections (session 1, 10.00 pm Kampala)", date: "2026-12-04",
-        url: "https://us06web.zoom.us/rec/share/6MQfKP-ADCxSfqvG7RtyBfSC1OCEj3csmM3WRUZp-sn9HMgQTPQkw57SUqoRqb_2.ObsPz_jIedGcT44n" }
+        url: "https://us06web.zoom.us/rec/share/6MQfKP-ADCxSfqvG7RtyBfSC1OCEj3csmM3WRUZp-sn9HMgQTPQkw57SUqoRqb_2.ObsPz_jIedGcT44n" },
+      { title: "NBME 29 corrections (session 2, 5.00 am Kampala)", date: "2026-12-04",
+        url: "https://us06web.zoom.us/rec/share/lD3VVKuNpYIBLSvYgs8Q1n-G2sAfxM9_Q4Xwlo3Z531Hz6ATfhpQqaghX984WJq0.z2kVybLADJ5f2tfg" }
     ]
   },
 
