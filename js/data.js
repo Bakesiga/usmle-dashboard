@@ -987,7 +987,9 @@ window.NBME = {
       { title: "NBME 29 corrections (session 2, 5.00 am Kampala)", date: "2026-12-04",
         url: "https://us06web.zoom.us/rec/share/lD3VVKuNpYIBLSvYgs8Q1n-G2sAfxM9_Q4Xwlo3Z531Hz6ATfhpQqaghX984WJq0.z2kVybLADJ5f2tfg" },
       { title: "NBME 29 corrections (session 1, 10.00 pm Kampala)", date: "2026-12-06",
-        url: "https://us06web.zoom.us/rec/share/u1tmEvDm4wAovDYM1c47V8atvn4Vjun6qwyg7NtSuyf4lFzAwh0c1Q66frtA7j-p.0-2LpX2In4zq-l-C" }
+        url: "https://us06web.zoom.us/rec/share/u1tmEvDm4wAovDYM1c47V8atvn4Vjun6qwyg7NtSuyf4lFzAwh0c1Q66frtA7j-p.0-2LpX2In4zq-l-C" },
+      { title: "NBME 29 corrections (session 1, 10.00 pm Kampala)", date: "2026-12-08",
+        url: "https://us06web.zoom.us/rec/share/IB3CD-rcfn2KH5clgfdVrY-BslBLiUqs0AsJeIA1CPYSGsot_JCniT7Z1btVoi6u.P4j3MJBrDa2LfkCH" }
     ]
   },
 
@@ -1415,7 +1417,7 @@ window.PLAN = {
     { date: "2026-12-03", block: "nbme29", title: "NBME 29 corrections, day 4 of 10." },
     { date: "2026-12-04", block: "nbme29", title: "NBME 29 corrections, day 5 of 10." },
     { date: "2026-12-05", block: "nbme29", title: "No class today.", noClass: true },
-    { date: "2026-12-06", block: "nbme29", title: "NBME 29 corrections, a weekend class. Two sittings, 10.00 pm and 5.00 am Kampala." },
+    { date: "2026-12-06", block: "nbme29", title: "NBME 29 corrections, a weekend class." },
     { date: "2026-12-07", block: "nbme29", title: "NBME 29 corrections, day 6 of 10. Second week on the same form." },
     { date: "2026-12-08", block: "nbme29", title: "NBME 29 corrections, day 7 of 10." },
     { date: "2026-12-09", block: "nbme29", title: "NBME 29 corrections, day 8 of 10." },
