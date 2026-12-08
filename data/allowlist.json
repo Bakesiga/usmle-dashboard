@@ -322,6 +322,8 @@
     },
     {
       "email": "kukundapavin850@gmail.com",
+      "paidThrough": "2026-12-31",
+      "shareFrom": "2026-12-08",
       "tracks": [
         "step1"
       ],
@@ -578,6 +580,8 @@
     },
     {
       "email": "serunjogijoyeven@gmail.com",
+      "paidThrough": "2026-12-31",
+      "shareFrom": "2026-12-08",
       "tracks": [
         "step1"
       ],
