@@ -996,6 +996,12 @@ window.NBME = {
         url: "https://us06web.zoom.us/rec/share/ofOGJVHjs84TAJJQWtwkYA-MWp5Hhz7s5r3wC3ZbslUPQX7SgbStVr4VMBYmFLtZ.pcwTc5L9zN4F6TzR" },
       { title: "NBME 29 corrections (session 1, 10.00 pm Kampala)", date: "2026-12-11",
         url: "https://us06web.zoom.us/rec/share/Wld5Rb61oMW-WSWUIffcfGTcIcALH14ztSygMVAMl9t-Qm1vtoYhxyMUY4HuMD5f.yNXzY-v5FlyS5V4p" }
+    ],
+    // Same gate as nbme29: shared on Zoom only with the students whose
+    // December payment is on record, which is what share_list.py prints.
+    nbme30: [
+      { title: "December class (session 2, 11.00 pm Kampala)", date: "2026-12-12",
+        url: "https://us06web.zoom.us/rec/share/ZjNSEIysRwpUgExxV-5lY4nywbs8UT-pLRl5rvs5-1n2s7dILim5SpXL9Pui8YkS.oLMVj_m6Qx4lvFxa" }
     ]
   },
 
