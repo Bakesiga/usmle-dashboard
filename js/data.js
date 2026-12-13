@@ -1252,7 +1252,8 @@ window.NBME = {
   keyFrom: {
     nbme27: "2026-11-03T13:14:00Z",
     nbme28: "2026-11-09T14:43:00Z",
-    nbme29: "2026-12-01T15:57:00Z"
+    nbme29: "2026-12-01T15:57:00Z",
+    nbme30: "2026-12-13T09:24:00Z"
   },
 
   // ---- Answer keys -----------------------------------------------
@@ -1344,6 +1345,36 @@ window.NBME = {
       "H", "C", "F", "E", "C", "C", "D", "C", "C", "B",
       "D", "B", "A", "C", "?", "E", "F", "E", "A", "D",
       "C", "B", "E", "B", "B", "A", "B", "B", "C", "B"
+    ],
+
+    // Built 13 Dec 2026 from the answers version of the paper, the
+    // same way as nbme29: each page carries the correct letter as a
+    // line of text, the choice highlighted in yellow, and a separate
+    // "Incorrect Answers" list. All 200 pages passed both checks, the
+    // letter absent from its own incorrect list and the two together
+    // a gapless run from A. The key went live before anyone sat the
+    // form, so every NBME 30 submission is machine marked.
+    nbme30: [
+      "A", "B", "D", "F", "B", "B", "B", "B", "D", "F",
+      "B", "E", "F", "B", "B", "D", "C", "B", "B", "C",
+      "C", "C", "D", "E", "C", "D", "E", "B", "A", "C",
+      "H", "E", "E", "B", "C", "B", "B", "E", "D", "B",
+      "C", "C", "E", "E", "C", "D", "B", "B", "C", "A",
+      "A", "B", "D", "C", "A", "B", "A", "A", "F", "D",
+      "D", "B", "A", "B", "D", "C", "B", "B", "C", "D",
+      "E", "A", "E", "D", "C", "E", "A", "E", "C", "D",
+      "D", "F", "B", "E", "D", "E", "B", "A", "E", "E",
+      "E", "D", "D", "D", "D", "C", "D", "A", "B", "E",
+      "E", "B", "E", "C", "B", "A", "D", "B", "A", "B",
+      "A", "E", "A", "D", "F", "E", "C", "D", "A", "D",
+      "C", "B", "A", "C", "F", "C", "B", "B", "D", "C",
+      "E", "E", "B", "B", "E", "B", "A", "A", "E", "A",
+      "C", "D", "B", "B", "C", "E", "E", "C", "E", "B",
+      "D", "B", "E", "E", "C", "B", "D", "A", "C", "C",
+      "A", "A", "D", "B", "C", "C", "A", "C", "E", "A",
+      "F", "D", "A", "E", "E", "D", "D", "E", "B", "A",
+      "B", "C", "E", "A", "D", "C", "E", "A", "C", "E",
+      "C", "D", "C", "C", "D", "A", "D", "B", "D", "C"
     ]
   },
 
