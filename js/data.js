@@ -1002,7 +1002,9 @@ window.NBME = {
     // December payment is on record, which is what share_list.py prints.
     nbme30: [
       { title: "December class (session 2, 11.00 pm Kampala)", date: "2026-12-12",
-        url: "https://us06web.zoom.us/rec/share/ZjNSEIysRwpUgExxV-5lY4nywbs8UT-pLRl5rvs5-1n2s7dILim5SpXL9Pui8YkS.oLMVj_m6Qx4lvFxa" }
+        url: "https://us06web.zoom.us/rec/share/ZjNSEIysRwpUgExxV-5lY4nywbs8UT-pLRl5rvs5-1n2s7dILim5SpXL9Pui8YkS.oLMVj_m6Qx4lvFxa" },
+      { title: "NBME 30 corrections (session 2, 5.00 am Kampala)", date: "2026-12-16",
+        url: "https://us06web.zoom.us/rec/share/pvgJD3nAa7M3SW9zLukaty77gr2T8FinE5I0xXXlwav24ViwxqzdQWShp-kIpznN.pPc72MyHmqQMWdtj" }
     ]
   },
 
