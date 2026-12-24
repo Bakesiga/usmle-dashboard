@@ -1006,7 +1006,11 @@ window.NBME = {
       { title: "NBME 30 corrections (session 2, 5.00 am Kampala)", date: "2026-12-16",
         url: "https://us06web.zoom.us/rec/share/pvgJD3nAa7M3SW9zLukaty77gr2T8FinE5I0xXXlwav24ViwxqzdQWShp-kIpznN.pPc72MyHmqQMWdtj" },
       { title: "NBME 30 corrections, day 4 (session 1)", date: "2026-12-17",
-        url: "https://us06web.zoom.us/rec/share/xYlClMho6FOSm33LQNFQB-j8gcg-e2hANKM6DWU_PPuQzNqvyKXUPMcc3hnQP7aE.4NHSSOamhTZ5Phh0" }
+        url: "https://us06web.zoom.us/rec/share/xYlClMho6FOSm33LQNFQB-j8gcg-e2hANKM6DWU_PPuQzNqvyKXUPMcc3hnQP7aE.4NHSSOamhTZ5Phh0" },
+      { title: "NBME 30 corrections, day 6 (session 2)", date: "2026-12-20",
+        url: "https://us06web.zoom.us/rec/share/yGXx7TLLzK24FzuEXfuzx9Nvlu2-QWm8PD2gYVwGxhGjpYJQ-W69SLoac_B2s6k.j_fJkEg0cU4NjRor" },
+      { title: "NBME 30 corrections, day 6 (session 1)", date: "2026-12-21",
+        url: "https://us06web.zoom.us/rec/share/iYdQSzXg0h2WGp4VQA0rBLACbcSiFrEQ2YqTa_VungTJFa3can6JKOZwnngQVeMc.rxoaEuNBYtEfNrsg" }
     ]
   },
 
